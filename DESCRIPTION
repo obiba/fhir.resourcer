@@ -1,7 +1,7 @@
 Package: fhir.resourcer
 Type: Package
 Title: FHIR Resource Resolver
-Version: 1.0.0
+Version: 1.0.1
 Authors@R:
     c(person(given = "Yannick",
              family = "Marcon",
@@ -11,7 +11,18 @@ Authors@R:
       person("OBiBa group",
              role="cph",
              email="info@obiba.org"))
-Description: Accesses 'HL7' 'FHIR' (Fast Healthcare Interoperability Resources) server resources.
+Description: Accesses patient data from a Health Level Seven (HL7) Fast
+    Healthcare Interoperability Resources (FHIR) server, as a 'resourcer'
+    package resource identified by a fhir+http(s) URL. The bundles returned
+    by a FHIR search are fetched once and flattened into data frames using the
+    'fhircrackr' package: one table per resource type (e.g. Patient,
+    Observation), with optional user name and password or bearer token
+    authentication, extraction of the resources obtained with _include and
+    _revinclude search parameters, joining of tables on subject or patient
+    references, expansion of repeated elements into rows, column selection
+    with XPath (XML Path Language) expressions, and conversion of common FHIR
+    elements (dates, numbers, booleans) to their R type. This makes FHIR data
+    available to analysis frameworks built on 'resourcer', such as 'DataSHIELD'.
 License: LGPL (>= 2.1)
 LazyData: true
 Depends:
